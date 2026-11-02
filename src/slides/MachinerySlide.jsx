@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { products, productCategories } from '../data/products';
-import { IconArrowRight, IconCog, IconChevronLeft, IconChevronRight } from '../components/Icons';
+import { IconArrowRight, IconChevronLeft, IconChevronRight } from '../components/Icons';
 
 export default function MachinerySlide({ onSelectQuote }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -26,26 +26,26 @@ export default function MachinerySlide({ onSelectQuote }) {
   };
 
   return (
-    <div className="h-full w-full flex flex-col justify-between p-4 sm:p-6 lg:p-8 overflow-y-auto no-scrollbar bg-black text-white">
+    <div className="h-full w-full flex flex-col justify-between p-3.5 sm:p-6 lg:p-8 xl:p-12 overflow-y-auto no-scrollbar bg-slate-50 text-slate-800">
       {/* Slide Top Bar */}
-      <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-zinc-900 text-white border border-zinc-700 mb-1">
-            E-Waste & Scrap Machinery Portfolio
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 mb-1">
+            Machinery Portfolio
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-white font-heading">
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 font-heading">
             Industrial E-Waste Shredders, PCB Lines & Scrap Balers
           </h2>
         </div>
 
-        {/* Category Filter Chips: Solid Black/White */}
+        {/* Category Filter Chips */}
         <div className="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1 no-scrollbar">
           <button
             onClick={() => handleCategoryChange('all')}
-            className={`px-3 py-1 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
               selectedCategory === 'all'
-                ? 'bg-white text-black'
-                : 'bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800'
+                ? 'bg-emerald-700 text-white shadow-xs'
+                : 'bg-white text-slate-700 hover:text-emerald-800 border border-slate-200'
             }`}
           >
             All Machinery ({products.length})
@@ -54,10 +54,10 @@ export default function MachinerySlide({ onSelectQuote }) {
             <button
               key={cat.id}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`px-3 py-1 rounded-md text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedCategory === cat.id
-                  ? 'bg-white text-black'
-                  : 'bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800'
+                  ? 'bg-emerald-700 text-white shadow-xs'
+                  : 'bg-white text-slate-700 hover:text-emerald-800 border border-slate-200'
               }`}
             >
               {cat.name.split('&')[0].trim()}
@@ -67,39 +67,39 @@ export default function MachinerySlide({ onSelectQuote }) {
       </div>
 
       {/* Main Interactive Product Showcase */}
-      <div className="max-w-7xl mx-auto w-full my-auto py-2 sm:py-4">
-        <div className="bg-zinc-950 rounded-xl border border-zinc-800 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto w-full my-auto py-2 sm:py-4">
+        <div className="glass-card rounded-3xl p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center shadow-xl">
           {/* Left Column: Visual Product Media (5 cols) */}
           <div className="lg:col-span-5 relative">
-            <div className="aspect-[4/3] rounded-lg overflow-hidden bg-black border border-zinc-800 relative group">
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/90 relative group shadow-sm">
               <img
                 src={currentProduct.images?.[0] || "/images/products/complete-plant.svg"}
                 alt={currentProduct.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 onError={(e) => {
                   e.target.src = "/images/products/complete-plant.svg";
                 }}
               />
-              <div className="absolute top-3 left-3 bg-black/90 px-2.5 py-1 rounded text-[10px] font-bold text-white uppercase tracking-wider border border-zinc-700">
+              <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 glass-card px-2.5 py-1 rounded-lg text-[10px] font-bold text-emerald-800 uppercase tracking-wider border border-white/70 shadow-xs">
                 {currentProduct.categoryName}
               </div>
 
               {/* Prev / Next Model Navigation Overlays */}
-              <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+              <div className="absolute bottom-2.5 sm:bottom-3 right-2.5 sm:right-3 flex items-center gap-1.5">
                 <button
                   onClick={handlePrevProduct}
                   aria-label="Previous product model"
-                  className="p-2 rounded bg-black/90 hover:bg-zinc-900 text-white border border-zinc-700 cursor-pointer transition-colors"
+                  className="p-1.5 sm:p-2 rounded-xl glass-card hover:bg-white text-slate-800 border border-white/60 shadow-xs cursor-pointer transition-all hover:scale-105"
                 >
                   <IconChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-[11px] font-mono text-zinc-200 bg-black/90 px-2.5 py-1.5 rounded border border-zinc-700 font-bold">
+                <span className="text-[10px] sm:text-[11px] font-mono text-emerald-800 glass-card px-2.5 py-1.5 rounded-xl border border-white/60 font-bold shadow-xs">
                   {activeProductIndex + 1}/{filteredProducts.length}
                 </span>
                 <button
                   onClick={handleNextProduct}
                   aria-label="Next product model"
-                  className="p-2 rounded bg-black/90 hover:bg-zinc-900 text-white border border-zinc-700 cursor-pointer transition-colors"
+                  className="p-1.5 sm:p-2 rounded-xl glass-card hover:bg-white text-slate-800 border border-white/60 shadow-xs cursor-pointer transition-all hover:scale-105"
                 >
                   <IconChevronRight className="w-4 h-4" />
                 </button>
@@ -107,81 +107,63 @@ export default function MachinerySlide({ onSelectQuote }) {
             </div>
           </div>
 
-          {/* Right Column: Model Details, Specs & Quote Action (7 cols) */}
-          <div className="lg:col-span-7 space-y-4">
+          {/* Right Column: Specifications & Technical Flow (7 cols) */}
+          <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
             <div>
-              <div className="text-xs text-zinc-400 font-bold uppercase tracking-wider mb-1">
-                Recycling System Technical Data
+              <div className="text-[11px] sm:text-xs text-emerald-700 font-bold uppercase tracking-wider mb-1">
+                {currentProduct.tagline}
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-heading">
                 {currentProduct.name}
               </h3>
-              <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                {currentProduct.description || currentProduct.shortDescription}
+              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 sm:mt-2 leading-relaxed">
+                {currentProduct.description}
               </p>
             </div>
 
-            {/* Technical Specifications Grid: Solid black/white */}
-            {currentProduct.specifications && (
-              <div className="grid grid-cols-2 sm:grid-cols-2 gap-2.5 pt-1">
-                {currentProduct.specifications.map((spec, i) => (
-                  <div key={i} className="p-2.5 rounded-lg bg-black border border-zinc-800">
-                    <div className="text-[10px] text-zinc-400 uppercase font-semibold">
-                      {spec.parameter}
-                    </div>
-                    <div className="text-xs font-bold text-white truncate mt-0.5">
-                      {spec.value}
-                    </div>
+            {/* Technical Highlights / Specs */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+              {Array.isArray(currentProduct.specifications) ? (
+                currentProduct.specifications.slice(0, 3).map((spec, idx) => (
+                  <div key={idx} className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">{spec.parameter || spec.label || 'Spec'}</div>
+                    <div className="text-xs font-bold text-emerald-800 mt-0.5">{spec.value}</div>
+                  </div>
+                ))
+              ) : currentProduct.specifications && (
+                Object.entries(currentProduct.specifications).slice(0, 3).map(([key, value]) => (
+                  <div key={key} className="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">{key}</div>
+                    <div className="text-xs font-bold text-emerald-800 mt-0.5">{typeof value === 'object' ? value.value || JSON.stringify(value) : value}</div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Key Advantages */}
+            <div className="space-y-1.5 pt-1">
+              <div className="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Engineered Advantages</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                {currentProduct.features?.slice(0, 4).map((feature, idx) => (
+                  <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
+                    <span className="text-emerald-700 font-bold flex-shrink-0">✓</span>
+                    <span className="text-[11px] sm:text-xs">{feature}</span>
                   </div>
                 ))}
               </div>
-            )}
+            </div>
 
-            {/* Product Key Advantages */}
-            {currentProduct.features && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {currentProduct.features.map((feat, i) => (
-                  <span key={i} className="inline-flex items-center gap-1.5 text-[11px] text-zinc-200 bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-800">
-                    <IconCog className="w-3 h-3 text-white" />
-                    <span>{feat}</span>
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Action Bar: Solid White CTA */}
-            <div className="pt-2">
+            {/* Action CTA */}
+            <div className="pt-2 flex items-center gap-3">
               <button
                 onClick={() => onSelectQuote(currentProduct.name)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-zinc-200 text-black font-extrabold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm transition-all cursor-pointer"
               >
-                <span>Request Quotation for {currentProduct.name.split(' ').slice(0, 3).join(' ')}</span>
-                <IconArrowRight className="w-4 h-4 text-black" />
+                <span>Request Pricing & Specs for {currentProduct.name}</span>
+                <IconArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Quick Model Selector Pills */}
-      <div className="max-w-7xl mx-auto w-full pt-2">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-          <span className="text-[11px] text-zinc-400 font-bold uppercase tracking-wider whitespace-nowrap">
-            Recycling Units:
-          </span>
-          {filteredProducts.map((p, idx) => (
-            <button
-              key={p.id}
-              onClick={() => setActiveProductIndex(idx)}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                idx === activeProductIndex
-                  ? 'bg-white text-black font-bold'
-                  : 'text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800'
-              }`}
-            >
-              {p.name.split(' ').slice(0, 4).join(' ')}
-            </button>
-          ))}
         </div>
       </div>
     </div>

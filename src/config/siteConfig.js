@@ -5,38 +5,56 @@
 
 export const siteConfig = {
   // Brand & Identity
-  companyName: "VORTEX RECYCLING & E-WASTE SYSTEMS",
-  tagline: "Industrial E-Waste Management & Scrap Metal Processing Solutions",
+  companyName: "PMT RECYCLING",
+  tagline: "Best e-Waste | Committed to Sustainable E-Waste Management Solutions",
   shortDescription: "Specialized turnkey engineering and equipment manufacturer of PCB recycling plants, dual-shaft e-waste shredders, metal separation eddy currents, and scrap recovery systems.",
   
   // Visual Identity
-  logoText: "VORTEX",
-  logoSubtext: "E-WASTE & SCRAP RECYCLING",
+  logoText: "PMT RECYCLING",
+  logoSubtext: "BEST E-WASTE",
 
-  // Leadership & Ownership
+  // Leadership & Management
+  director: {
+    name: "Prabhu Madesh",
+    title: "Managing Director",
+    role: "Managing Director",
+    image: "/images/prabhu-madesh.png",
+    bio: "Under the leadership of Managing Director Prabhu Madesh, PMT Recycling specializes in advanced industrial E-Waste recycling systems, scrap metals shredding, and precision secondary material recovery with an unwavering commitment to green engineering, sustainable practices, and industrial efficiency."
+  },
+  // Kept for backward compatibility references
   owner: {
-    name: "Syed Ismail",
-    title: "Founder & Managing Director",
-    role: "Proprietor & Managing Director",
-    bio: "Under the leadership of Syed Ismail, Vortex specializes in advanced industrial E-Waste recycling systems, scrap metals shredding, and precision secondary material recovery with an unwavering commitment to green engineering and industrial efficiency."
+    name: "Prabhu Madesh",
+    title: "Managing Director",
+    role: "Managing Director",
+    image: "/images/prabhu-madesh.png",
+    bio: "Under the leadership of Managing Director Prabhu Madesh, PMT Recycling specializes in advanced industrial E-Waste recycling systems, scrap metals shredding, and precision secondary material recovery with an unwavering commitment to green engineering, sustainable practices, and industrial efficiency."
   },
   
+  // Legal & Registered Entity Details
+  tradeName: "PARMESHWARA TRADERS",
+  legalEntity: "PARMESHWARA TRADERS",
+  constitutionOfBusiness: "Proprietorship",
+
   // Business Sales Contact Information
   contact: {
-    email: "recycling@example-machinery.in",
-    salesEmail: "scrap.sales@example-machinery.in",
+    email: "Prabhu@pmtrecycling.com",
+    salesEmail: "Prabhu@pmtrecycling.com",
     phone: "+91 98765 43210",
     salesPhone: "+91 80 1234 5678",
     whatsapp: "+91 98765 43210",
     address: {
-      plotNo: "Plot No. 42-B, Eco-Industrial Recovery Zone Phase II",
-      city: "Ahmedabad / Mumbai",
-      stateRegion: "Gujarat / Maharashtra",
+      plotNo: "Building No. 3 & 4, Ground Floor, Bylakonenahalli",
+      street: "Kachohalli Main Road",
+      locality: "Dasanpura, Nelamangala",
+      city: "Bengaluru",
+      district: "Bengaluru Urban",
+      stateRegion: "Karnataka",
       country: "India",
-      postalCode: "380015"
+      postalCode: "562123",
+      fullAddress: "Ground Floor, Building No. 3 & 4, Bylakonenahalli, Kachohalli Main Road, Dasanpura, Nelamangala, Bengaluru Urban, Karnataka - 562123"
     },
     businessHours: "Monday – Saturday: 09:30 AM – 06:30 PM (IST)",
-    supportAvailability: "Direct E-Waste & Scrap Project Sales Desk"
+    supportAvailability: "Authorized Commercial & Project Dispatch Desk"
   },
 
   socialLinks: {
@@ -47,15 +65,16 @@ export const siteConfig = {
   },
 
   enquiryService: {
-    endpointUrl: "",
-    isDemoMode: true,
+    endpointUrl: "https://api.web3forms.com/submit",
+    web3FormsAccessKey: "008117f8-ae06-42ea-b853-53a756280c2e",
+    isDemoMode: false,
   },
 
   navLinks: [
     { label: "Home", path: "/" },
     { label: "E-Waste Machinery", path: "/machinery" },
     { label: "Scrap Applications", path: "/applications" },
-    { label: "About & Owner", path: "/about" },
-    { label: "Quote", path: "/contact" }
+    { label: "Our Clients", path: "/clients" },
+    { label: "About PMT", path: "/about" }
   ]
 };

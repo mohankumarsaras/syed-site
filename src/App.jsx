@@ -1,23 +1,26 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import AppHeader from './components/AppHeader';
 import SwipeDock from './components/SwipeDock';
+import SwipeHint from './components/SwipeHint';
+import ProposalModal from './components/ProposalModal';
 import HomeSlide from './slides/HomeSlide';
 import MachinerySlide from './slides/MachinerySlide';
 import ApplicationsSlide from './slides/ApplicationsSlide';
+import ClientsSlide from './slides/ClientsSlide';
 import AboutSlide from './slides/AboutSlide';
-import ContactSlide from './slides/ContactSlide';
 
 const TABS = [
   { id: 'home', label: 'Home' },
   { id: 'machinery', label: 'Machinery' },
   { id: 'applications', label: 'Applications' },
-  { id: 'about', label: 'About & Owner' },
-  { id: 'contact', label: 'Sales & Quote' }
+  { id: 'clients', label: 'Our Clients' },
+  { id: 'about', label: 'About PMT' }
 ];
 
 export default function App() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [preselectedMaterial, setPreselectedMaterial] = useState('');
+  const [isProposalModalOpen, setIsProposalModalOpen] = useState(false);
   
   // Touch gesture state
   const touchStartX = useRef(0);
@@ -47,12 +50,16 @@ export default function App() {
     }
     if (material) {
       setPreselectedMaterial(material);
+      setIsProposalModalOpen(true);
     }
   }, [tabs]);
 
-  const handleSelectQuote = useCallback((materialName) => {
-    handleNavigate('contact', materialName);
-  }, [handleNavigate]);
+  const handleOpenProposal = useCallback((materialName = '') => {
+    if (materialName) {
+      setPreselectedMaterial(materialName);
+    }
+    setIsProposalModalOpen(true);
+  }, []);
 
   // Keyboard navigation (Left / Right arrow keys)
   useEffect(() => {
@@ -72,12 +79,14 @@ export default function App() {
       } else if (e.key === 'End') {
         e.preventDefault();
         setActiveIndex(totalSlides - 1);
+      } else if (e.key === 'Escape' && isProposalModalOpen) {
+        setIsProposalModalOpen(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev, totalSlides]);
+  }, [handleNext, handlePrev, totalSlides, isProposalModalOpen]);
 
   // Touch Swipe Handlers (Left <-> Right)
   const handleTouchStart = (e) => {
@@ -132,7 +141,7 @@ export default function App() {
 
   return (
     <div 
-      className="h-screen w-screen overflow-hidden flex flex-col bg-black text-white select-none relative font-sans"
+      className="h-screen w-screen overflow-hidden flex flex-col bg-eco-mesh text-slate-900 select-none relative font-sans"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -143,10 +152,11 @@ export default function App() {
         activeTab={tabs[activeIndex].id}
         onTabSelect={(idx) => setActiveIndex(idx)}
         tabs={tabs}
+        onRequestProposal={() => handleOpenProposal()}
       />
 
-      {/* Main Horizontal Carousel Container */}
-      <main className="flex-1 w-full relative overflow-hidden bg-black pb-12">
+      {/* Main Horizontal Carousel Viewport */}
+      <main className="flex-1 w-full relative overflow-hidden bg-slate-50 pb-10">
         <div
           className="h-full flex transition-transform duration-500 ease-out will-change-transform"
           style={{
@@ -156,33 +166,47 @@ export default function App() {
         >
           {/* Slide 1: Home Showcase */}
           <div className="h-full" style={{ width: `${100 / totalSlides}%` }}>
-            <HomeSlide onNavigate={handleNavigate} />
+            <HomeSlide onNavigate={handleNavigate} onRequestProposal={handleOpenProposal} />
           </div>
 
           {/* Slide 2: Machinery Catalog */}
           <div className="h-full" style={{ width: `${100 / totalSlides}%` }}>
-            <MachinerySlide onSelectQuote={handleSelectQuote} />
+            <MachinerySlide onSelectQuote={handleOpenProposal} />
           </div>
 
           {/* Slide 3: Application Flowsheets */}
           <div className="h-full" style={{ width: `${100 / totalSlides}%` }}>
-            <ApplicationsSlide onSelectQuote={handleSelectQuote} />
+            <ApplicationsSlide onSelectQuote={handleOpenProposal} />
           </div>
 
-          {/* Slide 4: About & Leadership */}
+          {/* Slide 4: Our Clients Portfolio */}
           <div className="h-full" style={{ width: `${100 / totalSlides}%` }}>
-            <AboutSlide onNavigate={handleNavigate} />
+            <ClientsSlide onNavigate={handleNavigate} onRequestProposal={handleOpenProposal} />
           </div>
 
-          {/* Slide 5: Sales Office & Instant Quote Form */}
+          {/* Slide 5: About & Leadership */}
           <div className="h-full" style={{ width: `${100 / totalSlides}%` }}>
-            <ContactSlide initialMaterial={preselectedMaterial} />
+            <AboutSlide onNavigate={handleNavigate} onRequestProposal={handleOpenProposal} />
           </div>
         </div>
       </main>
 
-      {/* Static Fixed Footer */}
-      <SwipeDock />
+      {/* Subtle floating swipe gesture indicator & instruction */}
+      <SwipeHint />
+
+      {/* Fixed Footer with slide navigation dots */}
+      <SwipeDock 
+        activeIndex={activeIndex} 
+        totalSlides={totalSlides} 
+        onSlideSelect={(idx) => setActiveIndex(idx)} 
+      />
+
+      {/* Dedicated Request Proposal Modal Window */}
+      <ProposalModal 
+        isOpen={isProposalModalOpen} 
+        onClose={() => setIsProposalModalOpen(false)} 
+        initialMaterial={preselectedMaterial} 
+      />
     </div>
   );
 }

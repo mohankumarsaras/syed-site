@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example-machinery.com/sitemap.xml
+# Disallow build chunks or internal directories
+Disallow: /dist/
+Disallow: /node_modules/
+
+# Sitemaps
+Sitemap: https://pmtrecycling.com/sitemap.xml

@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { siteConfig } from '../config/siteConfig';
 import { 
   IconMenu, 
   IconX 
 } from './Icons';
 
-export default function AppHeader({ activeTab, onTabSelect, tabs }) {
+export default function AppHeader({ activeTab, onTabSelect, tabs, onRequestProposal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSelect = (idx) => {
@@ -13,43 +12,42 @@ export default function AppHeader({ activeTab, onTabSelect, tabs }) {
     setMobileMenuOpen(false);
   };
 
+  const handleOpenProposal = () => {
+    if (onRequestProposal) {
+      onRequestProposal();
+    }
+    setMobileMenuOpen(false);
+  };
+
   return (
-    <header className="flex-shrink-0 z-50 w-full bg-black border-b border-zinc-800 select-none">
-      {/* Main Single Navigation Bar - Removed top sub-header completely */}
+    <header className="flex-shrink-0 z-50 w-full bg-white border-b border-emerald-100 select-none shadow-sm">
+      {/* Main Single Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-        {/* Brand Logo */}
+        {/* Brand Name (Text Only - No Logo) */}
         <button 
           onClick={() => handleSelect(0)} 
-          className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none"
+          className="flex flex-col text-left cursor-pointer focus:outline-none group"
         >
-          <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center p-2 group-hover:border-white transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="w-full h-full" fill="none">
-              <polygon points="50,15 80,32 80,68 50,85 20,68 20,32" stroke="#ffffff" strokeWidth="10" strokeLinejoin="round" />
-              <circle cx="50" cy="50" r="18" fill="#ffffff" />
-            </svg>
+          <div className="text-xl sm:text-2xl font-black tracking-tight text-emerald-800 font-heading leading-tight group-hover:text-emerald-700 transition-colors">
+            PMT RECYCLING
           </div>
-          <div>
-            <div className="text-base sm:text-lg font-black tracking-tight text-white font-heading leading-tight">
-              {siteConfig.logoText}
-            </div>
-            <div className="text-[10px] tracking-wider text-zinc-400 font-bold uppercase">
-              {siteConfig.logoSubtext}
-            </div>
+          <div className="text-[11px] tracking-wider text-emerald-600 font-bold uppercase">
+            Best e-Waste Management
           </div>
         </button>
 
-        {/* Center Section Tabs (Desktop): Solid black and white */}
-        <nav className="hidden lg:flex items-center gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
+        {/* Center Section Tabs (Desktop) */}
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-xl border border-slate-200">
           {tabs.map((tab, idx) => {
             const isActive = tab.id === activeTab;
             return (
               <button
                 key={tab.id}
                 onClick={() => onTabSelect(idx)}
-                className={`px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer ${
                   isActive
-                    ? 'text-black bg-white font-extrabold shadow-sm'
-                    : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                    ? 'text-white bg-emerald-700 font-extrabold shadow-sm'
+                    : 'text-slate-600 hover:text-emerald-800 hover:bg-white'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -58,19 +56,19 @@ export default function AppHeader({ activeTab, onTabSelect, tabs }) {
           })}
         </nav>
 
-        {/* Right Action: Clean Solid White Quote Button */}
+        {/* Right Action: Clean Solid Request Estimate Button */}
         <div className="flex items-center gap-3">
           <button
-            onClick={() => onTabSelect(tabs.length - 1)}
-            className="px-4 py-2 bg-white hover:bg-zinc-200 text-black font-extrabold rounded-lg text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            onClick={handleOpenProposal}
+            className="px-4 sm:px-5 py-2 sm:py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer"
           >
-            <span>Get Quote</span>
+            <span>Request Proposal</span>
           </button>
 
           {/* Mobile menu trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-zinc-900 border border-zinc-800 focus:outline-none cursor-pointer"
+            className="lg:hidden p-2 rounded-lg text-slate-700 hover:text-emerald-800 hover:bg-slate-100 border border-slate-200 focus:outline-none cursor-pointer"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <IconX className="w-5 h-5" /> : <IconMenu className="w-5 h-5" />}
@@ -80,9 +78,9 @@ export default function AppHeader({ activeTab, onTabSelect, tabs }) {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-zinc-950 border-t border-zinc-800 px-4 py-3 space-y-1.5">
-          <div className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold mb-1 px-3">
-            Navigation
+        <div className="lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1.5 shadow-lg">
+          <div className="text-[10px] uppercase tracking-widest text-emerald-700 font-bold mb-1 px-3">
+            Navigation Menu
           </div>
           {tabs.map((tab, idx) => {
             const isActive = tab.id === activeTab;
@@ -92,15 +90,24 @@ export default function AppHeader({ activeTab, onTabSelect, tabs }) {
                 onClick={() => handleSelect(idx)}
                 className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-between transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-white text-black font-bold'
-                    : 'text-zinc-300 hover:bg-zinc-900'
+                    ? 'bg-emerald-700 text-white font-bold'
+                    : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className="text-[10px] font-mono text-zinc-500">0{idx + 1}</span>
+                <span className={`text-[10px] font-mono ${isActive ? 'text-emerald-200' : 'text-slate-400'}`}>0{idx + 1}</span>
               </button>
             );
           })}
+          
+          <div className="pt-2">
+            <button
+              onClick={handleOpenProposal}
+              className="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg text-xs uppercase tracking-wider text-center cursor-pointer"
+            >
+              Request Proposal
+            </button>
+          </div>
         </div>
       )}
     </header>
