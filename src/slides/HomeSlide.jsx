@@ -1,5 +1,6 @@
 import React from 'react';
 import { siteConfig } from '../config/siteConfig';
+import NewsletterForm from '../components/NewsletterForm';
 import { 
   IconArrowRight, 
   IconShield, 
@@ -7,7 +8,7 @@ import {
   IconCheckCircle 
 } from '../components/Icons';
 
-export default function HomeSlide({ onNavigate, onRequestProposal }) {
+export default function HomeSlide({ onNavigate, onRequestProposal, onOpenPrivacyPolicy }) {
   return (
     <div className="h-full w-full flex flex-col justify-between p-3.5 sm:p-6 lg:p-8 xl:p-12 overflow-y-auto no-scrollbar bg-slate-50 text-slate-800">
       {/* Top Banner Row */}
@@ -112,7 +113,7 @@ export default function HomeSlide({ onNavigate, onRequestProposal }) {
       </div>
 
       {/* Bottom Mission / Clients Bar */}
-      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto w-full pt-2">
+      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto w-full pt-2 space-y-4">
         <div className="p-3 sm:p-3.5 rounded-xl bg-white border border-emerald-100 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-3 text-xs">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 flex-shrink-0"></div>
@@ -128,6 +129,9 @@ export default function HomeSlide({ onNavigate, onRequestProposal }) {
             <IconArrowRight className="w-3 h-3" />
           </button>
         </div>
+
+        {/* Brevo Double Opt-in Newsletter Section */}
+        <NewsletterForm onOpenPrivacyPolicy={onOpenPrivacyPolicy} />
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import AppHeader from './components/AppHeader';
 import SwipeDock from './components/SwipeDock';
 import SwipeHint from './components/SwipeHint';
 import ProposalModal from './components/ProposalModal';
+import PrivacyPolicyModal from './components/PrivacyPolicyModal';
 import HomeSlide from './slides/HomeSlide';
 import MachinerySlide from './slides/MachinerySlide';
 import ApplicationsSlide from './slides/ApplicationsSlide';
@@ -21,6 +22,7 @@ export default function App() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [preselectedMaterial, setPreselectedMaterial] = useState('');
   const [isProposalModalOpen, setIsProposalModalOpen] = useState(false);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   
   // Touch gesture state
   const touchStartX = useRef(0);
@@ -166,7 +168,11 @@ export default function App() {
         >
           {/* Slide 1: Home Showcase */}
           <div className="h-full" style={{ width: `${100 / totalSlides}%` }}>
-            <HomeSlide onNavigate={handleNavigate} onRequestProposal={handleOpenProposal} />
+            <HomeSlide
+              onNavigate={handleNavigate}
+              onRequestProposal={handleOpenProposal}
+              onOpenPrivacyPolicy={() => setIsPrivacyModalOpen(true)}
+            />
           </div>
 
           {/* Slide 2: Machinery Catalog */}
@@ -198,7 +204,8 @@ export default function App() {
       <SwipeDock 
         activeIndex={activeIndex} 
         totalSlides={totalSlides} 
-        onSlideSelect={(idx) => setActiveIndex(idx)} 
+        onSlideSelect={(idx) => setActiveIndex(idx)}
+        onOpenPrivacyPolicy={() => setIsPrivacyModalOpen(true)}
       />
 
       {/* Dedicated Request Proposal Modal Window */}
@@ -206,6 +213,12 @@ export default function App() {
         isOpen={isProposalModalOpen} 
         onClose={() => setIsProposalModalOpen(false)} 
         initialMaterial={preselectedMaterial} 
+      />
+
+      {/* Privacy Policy Modal */}
+      <PrivacyPolicyModal
+        isOpen={isPrivacyModalOpen}
+        onClose={() => setIsPrivacyModalOpen(false)}
       />
     </div>
   );
