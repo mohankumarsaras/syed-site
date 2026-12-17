@@ -8,7 +8,7 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
     mobileNumber: "",
     businessEmail: "",
     companyName: "",
-    requirementsNote: ""
+    requirementsNote: initialMaterial ? `Requirement for ${initialMaterial} processing equipment.` : ""
   });
 
   const [formStatus, setFormStatus] = useState({
@@ -24,12 +24,11 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
     const errors = {};
     if (!formData.fullName.trim()) errors.fullName = "Please enter contact person name.";
     
-    // Validate Indian mobile number (10 digits, optionally starting with +91 or 0)
     const cleanMobile = formData.mobileNumber.replace(/[\s-]/g, '');
     if (!cleanMobile) {
       errors.mobileNumber = "10-digit mobile number is required.";
     } else if (!/^(?:\+91|0)?[6-9]\d{9}$/.test(cleanMobile)) {
-      errors.mobileNumber = "Enter a valid 10-digit Indian mobile number (e.g. 9876543210).";
+      errors.mobileNumber = "Enter a valid 10-digit mobile number.";
     }
 
     if (!formData.businessEmail.trim()) {
@@ -41,7 +40,7 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
     if (!formData.companyName.trim()) errors.companyName = "Company / Firm name is required.";
 
     if (!formData.requirementsNote.trim()) {
-      errors.requirementsNote = "Please describe your machinery requirements or inquiry details.";
+      errors.requirementsNote = "Please describe your machinery requirements.";
     }
 
     return errors;
@@ -80,14 +79,31 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
     }
 
     try {
+      const payload = {
+        access_key: siteConfig.enquiryService.web3FormsAccessKey || "008117f8-ae06-42ea-b853-53a756280c2e",
+        subject: `New Machinery Proposal Request from ${formData.companyName}`,
+        from_name: "PMT Recycling Proposal Desk",
+        name: formData.fullName,
+        email: formData.businessEmail,
+        phone: formData.mobileNumber,
+        company: formData.companyName,
+        message: formData.requirementsNote,
+        botcheck: "" // Honey pot anti-spam check
+      };
+
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
       });
 
-      if (!response.ok) {
-        throw new Error(`Sales service responded with HTTP status ${response.status}`);
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Submission failed with status ${response.status}`);
       }
 
       setFormStatus({
@@ -100,7 +116,7 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
       setFormStatus({
         submitting: false,
         submitted: false,
-        error: err.message || "Failed to deliver enquiry. Please contact our sales team directly via phone or WhatsApp.",
+        error: err.message || "Failed to submit quote inquiry. Please try WhatsApp or email directly.",
         isDemo: false
       });
     }
@@ -115,70 +131,56 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
       requirementsNote: ""
     });
     setFormStatus({ submitting: false, submitted: false, error: null, isDemo: false });
+    setValidationErrors({});
   };
 
   return (
-    <div className={`bg-white rounded-lg border border-slate-200 p-6 sm:p-8 ${className}`}>
+    <div className={`w-full ${className}`}>
       {formStatus.submitted ? (
-        <div className="text-center py-6">
-          <div className="w-14 h-14 bg-emerald-100 text-emerald-700 rounded flex items-center justify-center mx-auto mb-4 border border-emerald-200">
-            <IconCheckCircle className="w-7 h-7" />
+        <div className="p-6 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+            <IconCheckCircle className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-2">Commercial Sales Inquiry Received</h3>
-
-          {formStatus.isDemo ? (
-            <div className="my-6 p-4 rounded bg-amber-50 border border-amber-200 text-amber-900 text-left text-xs space-y-2">
-              <div className="font-semibold text-amber-800">
-                Notice: Prototype Sales Preview
-              </div>
-              <p>
-                In accordance with project standards, this enquiry form does not send fake API dispatches. No backend endpoint is currently configured in <code className="bg-amber-100 px-1 py-0.5 rounded font-mono">src/config/siteConfig.js</code>.
-              </p>
-              <div className="bg-white p-3 rounded border border-amber-200 font-mono text-[11px] text-slate-700">
-                <div>Contact: {formData.fullName} (+91 {formData.mobileNumber})</div>
-                <div>Email: {formData.businessEmail}</div>
-                <div>Company: {formData.companyName}</div>
-                <div>Inquiry: {formData.requirementsNote}</div>
-              </div>
-            </div>
-          ) : (
-            <p className="text-slate-600 max-w-md mx-auto mb-6 text-sm">
-              Thank you for reaching out. Our business sales team will review your requirements and connect with an official quotation.
+          <div>
+            <h4 className="text-lg font-bold text-slate-900 font-heading">
+              Proposal Request Submitted
+            </h4>
+            <p className="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
+              Inquiry registered for review by the <strong>PMT Recycling</strong> commercial dispatch desk.
             </p>
-          )}
-
+          </div>
           <button
+            type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold uppercase tracking-wider rounded transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-emerald-800 transition-colors cursor-pointer"
           >
-            <IconRefresh className="w-4 h-4" />
-            <span>Submit Another Sales Inquiry</span>
+            <IconRefresh className="w-4 h-4 text-white" />
+            <span>Submit Another Inquiry</span>
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate>
-          <div className="mb-6">
-            <h3 className="text-xl font-bold text-slate-900">
-              Request Machinery Price Quotation
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
+            <h3 className="text-base font-bold text-slate-900 font-heading">
+              Direct Sales Specification Request
             </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              Connect directly with our commercial sales team. Share your requirements for ex-works or delivered price quotes.
-            </p>
+            <span className="text-[11px] text-emerald-800 uppercase tracking-wider font-semibold">
+              Official Quotation
+            </span>
           </div>
 
           {formStatus.error && (
-            <div className="mb-6 p-3 rounded bg-red-50 border border-red-200 text-red-800 flex items-start gap-2.5 text-xs">
-              <IconAlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-600" />
+            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 flex items-start gap-2.5 text-xs">
+              <IconAlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span>{formStatus.error}</span>
             </div>
           )}
 
-          {/* Clean B2B Core Fields */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {/* Contact Person */}
             <div>
-              <label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Contact Person Name <span className="text-orange-600">*</span>
+              <label htmlFor="fullName" className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Contact Person <span className="text-emerald-700">*</span>
               </label>
               <input
                 id="fullName"
@@ -187,22 +189,22 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
                 value={formData.fullName}
                 onChange={handleChange}
                 placeholder="e.g. Rajesh Sharma"
-                className={`w-full px-3.5 py-2 rounded border text-sm text-slate-900 bg-white transition-colors focus:outline-none ${
-                  validationErrors.fullName ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-sky-700'
+                className={`w-full px-3.5 py-2 rounded-lg text-xs sm:text-sm text-slate-900 bg-white border transition-colors focus:outline-none ${
+                  validationErrors.fullName ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
                 }`}
               />
               {validationErrors.fullName && (
-                <p className="mt-1 text-xs text-red-600">{validationErrors.fullName}</p>
+                <p className="mt-1 text-[11px] text-red-500">{validationErrors.fullName}</p>
               )}
             </div>
 
             {/* Mobile / WhatsApp */}
             <div>
-              <label htmlFor="mobileNumber" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Mobile / WhatsApp Number <span className="text-orange-600">*</span>
+              <label htmlFor="mobileNumber" className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Mobile / WhatsApp <span className="text-emerald-700">*</span>
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-700">
                   +91
                 </span>
                 <input
@@ -212,20 +214,20 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
                   value={formData.mobileNumber}
                   onChange={handleChange}
                   placeholder="98765 43210"
-                  className={`w-full pl-12 pr-3.5 py-2 rounded border text-sm text-slate-900 bg-white transition-colors focus:outline-none ${
-                    validationErrors.mobileNumber ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-sky-700'
+                  className={`w-full pl-11 pr-3.5 py-2 rounded-lg text-xs sm:text-sm text-slate-900 bg-white border transition-colors focus:outline-none ${
+                    validationErrors.mobileNumber ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
                   }`}
                 />
               </div>
               {validationErrors.mobileNumber && (
-                <p className="mt-1 text-xs text-red-600">{validationErrors.mobileNumber}</p>
+                <p className="mt-1 text-[11px] text-red-500">{validationErrors.mobileNumber}</p>
               )}
             </div>
 
             {/* Business Email */}
             <div>
-              <label htmlFor="businessEmail" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Email Address <span className="text-orange-600">*</span>
+              <label htmlFor="businessEmail" className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Corporate Email <span className="text-emerald-700">*</span>
               </label>
               <input
                 id="businessEmail"
@@ -233,20 +235,20 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
                 name="businessEmail"
                 value={formData.businessEmail}
                 onChange={handleChange}
-                placeholder="rajesh@company.in"
-                className={`w-full px-3.5 py-2 rounded border text-sm text-slate-900 bg-white transition-colors focus:outline-none ${
-                  validationErrors.businessEmail ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-sky-700'
+                placeholder="purchasing@company.in"
+                className={`w-full px-3.5 py-2 rounded-lg text-xs sm:text-sm text-slate-900 bg-white border transition-colors focus:outline-none ${
+                  validationErrors.businessEmail ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
                 }`}
               />
               {validationErrors.businessEmail && (
-                <p className="mt-1 text-xs text-red-600">{validationErrors.businessEmail}</p>
+                <p className="mt-1 text-[11px] text-red-500">{validationErrors.businessEmail}</p>
               )}
             </div>
 
             {/* Company / Firm Name */}
             <div>
-              <label htmlFor="companyName" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Company / Firm / Trader Name <span className="text-orange-600">*</span>
+              <label htmlFor="companyName" className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                Firm / Enterprise <span className="text-emerald-700">*</span>
               </label>
               <input
                 id="companyName"
@@ -254,53 +256,56 @@ export default function QuoteForm({ initialMaterial = "", className = "" }) {
                 name="companyName"
                 value={formData.companyName}
                 onChange={handleChange}
-                placeholder="e.g. Sharma Stone Crusher & Minerals Pvt Ltd"
-                className={`w-full px-3.5 py-2 rounded border text-sm text-slate-900 bg-white transition-colors focus:outline-none ${
-                  validationErrors.companyName ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-sky-700'
+                placeholder="e.g. Micromatic Tools and Machinery"
+                className={`w-full px-3.5 py-2 rounded-lg text-xs sm:text-sm text-slate-900 bg-white border transition-colors focus:outline-none ${
+                  validationErrors.companyName ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
                 }`}
               />
               {validationErrors.companyName && (
-                <p className="mt-1 text-xs text-red-600">{validationErrors.companyName}</p>
+                <p className="mt-1 text-[11px] text-red-500">{validationErrors.companyName}</p>
               )}
             </div>
           </div>
 
           {/* Requirements Note */}
-          <div className="mb-5">
-            <label htmlFor="requirementsNote" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-              Specific Machinery Requirements / Comments <span className="text-orange-600">*</span>
+          <div>
+            <label htmlFor="requirementsNote" className="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+              Machinery Model / Material & Capacity Needs <span className="text-emerald-700">*</span>
             </label>
             <textarea
               id="requirementsNote"
               name="requirementsNote"
-              rows={4}
+              rows={2}
               value={formData.requirementsNote}
               onChange={handleChange}
-              placeholder="Describe your machinery requirements, equipment model, expected output, plant capacity, or delivery location details..."
-              className={`w-full px-3.5 py-2.5 rounded border text-sm text-slate-900 bg-white transition-colors focus:outline-none ${
-                validationErrors.requirementsNote ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-sky-700'
+              placeholder="e.g. PCB recycling line 500 kg/hr or Dual-Shaft E-Waste Shredder..."
+              className={`w-full px-3.5 py-2 rounded-lg text-xs sm:text-sm text-slate-900 bg-white border transition-colors focus:outline-none resize-none ${
+                validationErrors.requirementsNote ? 'border-red-500 focus:border-red-500' : 'border-slate-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
               }`}
             ></textarea>
             {validationErrors.requirementsNote && (
-              <p className="mt-1 text-xs text-red-600">{validationErrors.requirementsNote}</p>
+              <p className="mt-1 text-[11px] text-red-500">{validationErrors.requirementsNote}</p>
             )}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <div className="text-xs text-slate-500">
-              * Required fields. All commercial inquiries handled confidentially.
-            </div>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <span className="text-[11px] text-slate-500">
+              Direct review by PMT Recycling commercial desk.
+            </span>
             <button
               type="submit"
               disabled={formStatus.submitting}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 bg-orange-600 hover:bg-orange-700 disabled:bg-orange-400 text-white font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 disabled:opacity-50 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               {formStatus.submitting ? (
-                <span>Processing Inquiry...</span>
+                <div className="flex items-center gap-2">
+                  <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                  <span>Sending...</span>
+                </div>
               ) : (
                 <>
-                  <IconSend className="w-4 h-4" />
-                  <span>Send Sales Inquiry</span>
+                  <span>Send Proposal Request</span>
+                  <IconSend className="w-3.5 h-3.5 text-white" />
                 </>
               )}
             </button>

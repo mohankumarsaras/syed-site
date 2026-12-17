@@ -1,34 +1,60 @@
 /**
- * Site Configuration & Business Placeholders
- * Configured specifically for Commercial & Business Sales operations in India / Global B2B.
+ * Site Configuration & Business Focus
+ * Specialized in E-Waste Recycling, Electronic Scrap & Metal Recovery Systems.
  */
 
 export const siteConfig = {
   // Brand & Identity
-  companyName: "VORTEX INDUSTRIAL MACHINERY",
-  tagline: "Industrial Minerals, Aggregate Processing & Machinery Sales",
-  shortDescription: "Direct manufacturer & commercial supplier of stone crushers, grinding mills, vibrating screens, and bulk processing machinery.",
+  companyName: "PMT RECYCLING",
+  tagline: "Best e-Waste | Committed to Sustainable E-Waste Management Solutions",
+  shortDescription: "Specialized turnkey engineering and equipment manufacturer of PCB recycling plants, dual-shaft e-waste shredders, metal separation eddy currents, and scrap recovery systems.",
   
   // Visual Identity
-  logoText: "VORTEX",
-  logoSubtext: "INDUSTRIAL MACHINERY",
+  logoText: "PMT RECYCLING",
+  logoSubtext: "BEST E-WASTE",
+
+  // Leadership & Management
+  director: {
+    name: "Prabhu Madesh",
+    title: "Managing Director",
+    role: "Managing Director",
+    image: "/images/prabhu-madesh.png",
+    bio: "Under the leadership of Managing Director Prabhu Madesh, PMT Recycling specializes in advanced industrial E-Waste recycling systems, scrap metals shredding, and precision secondary material recovery with an unwavering commitment to green engineering, sustainable practices, and industrial efficiency."
+  },
+  // Kept for backward compatibility references
+  owner: {
+    name: "Prabhu Madesh",
+    title: "Managing Director",
+    role: "Managing Director",
+    image: "/images/prabhu-madesh.png",
+    bio: "Under the leadership of Managing Director Prabhu Madesh, PMT Recycling specializes in advanced industrial E-Waste recycling systems, scrap metals shredding, and precision secondary material recovery with an unwavering commitment to green engineering, sustainable practices, and industrial efficiency."
+  },
   
-  // Business Sales Contact Information (Indian Business Format)
+  // Legal & Registered Entity Details
+  tradeName: "PARMESHWARA TRADERS",
+  legalEntity: "PARMESHWARA TRADERS",
+  constitutionOfBusiness: "Proprietorship",
+
+  // Business Sales Contact Information
   contact: {
-    email: "sales@example-machinery.in",
-    salesEmail: "business@example-machinery.in",
+    email: "Prabhu@pmtrecycling.com",
+    salesEmail: "Prabhu@pmtrecycling.com",
     phone: "+91 98765 43210",
     salesPhone: "+91 80 1234 5678",
     whatsapp: "+91 98765 43210",
     address: {
-      plotNo: "Plot No. 42-B, Industrial Area Phase II",
-      city: "Ahmedabad / Mumbai",
-      stateRegion: "Gujarat / Maharashtra",
+      plotNo: "Building No. 3 & 4, Ground Floor, Bylakonenahalli",
+      street: "Kachohalli Main Road",
+      locality: "Dasanpura, Nelamangala",
+      city: "Bengaluru",
+      district: "Bengaluru Urban",
+      stateRegion: "Karnataka",
       country: "India",
-      postalCode: "380015"
+      postalCode: "562123",
+      fullAddress: "Ground Floor, Building No. 3 & 4, Bylakonenahalli, Kachohalli Main Road, Dasanpura, Nelamangala, Bengaluru Urban, Karnataka - 562123"
     },
     businessHours: "Monday – Saturday: 09:30 AM – 06:30 PM (IST)",
-    supportAvailability: "Direct Business & Sales Desk Available"
+    supportAvailability: "Authorized Commercial & Project Dispatch Desk"
   },
 
   socialLinks: {
@@ -39,14 +65,16 @@ export const siteConfig = {
   },
 
   enquiryService: {
-    endpointUrl: "",
-    isDemoMode: true,
+    endpointUrl: "https://api.web3forms.com/submit",
+    web3FormsAccessKey: "008117f8-ae06-42ea-b853-53a756280c2e",
+    isDemoMode: false,
   },
 
   navLinks: [
     { label: "Home", path: "/" },
-    { label: "About Us", path: "/about" },
-    { label: "Industries & Applications", path: "/industries" },
-    { label: "Contact Us", path: "/contact" }
+    { label: "E-Waste Machinery", path: "/machinery" },
+    { label: "Scrap Applications", path: "/applications" },
+    { label: "Our Clients", path: "/clients" },
+    { label: "About PMT", path: "/about" }
   ]
 };
